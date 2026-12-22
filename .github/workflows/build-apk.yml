@@ -44,7 +44,7 @@ jobs:
         env:
           TARGET_ABI: ${{ inputs.abi || 'arm64-v8a' }}
           WITH_FFMPEG: ${{ inputs.with_ffmpeg == true && '-PwithFfmpegDecoder' || '' }}
-        run: ./gradlew :android:assembleReview -Pabi="$TARGET_ABI" $WITH_FFMPEG --no-daemon
+        run: chmod +x ./gradlew ./gradlew :android:assembleReview -Pabi="$TARGET_ABI" $WITH_FFMPEG --no-daemon
 
       - uses: actions/upload-artifact@v7
         with:
